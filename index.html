@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Modul & Live E-LKPD HOTS - Etika Kewarganegaraan Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f0f7ff; }
+    .pulse-dot { animation: pulse 1.5s infinite; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+    .tab-active { background-color: #ffffff; color: #1e3a8a; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+    .tab-inactive { color: #dbeafe; }
+    .tab-inactive:hover { background-color: rgba(255,255,255,0.15); color: #ffffff; }
+    @media print {
+      header, nav, #tab-game, .no-print { display: none !important; }
+      body { background-color: #ffffff !important; }
+      #tab-materi, #tab-lkpd { display: block !important; }
+      #worksheetArea { display: block !important; }
+      section { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- HEADER BIRU -->
+  <header class="bg-gradient-to-r from-blue-950 via-blue-800 to-sky-700 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs uppercase tracking-wider bg-blue-950/70 px-2.5 py-0.5 rounded-full text-sky-200 font-semibold">Pendidikan Pancasila SMP • Fase D</span>
+          <h1 class="text-lg md:text-2xl font-extrabold mt-0.5">Etika Kewarganegaraan Digital</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="bg-sky-500 hover:bg-sky-400 text-blue-950 px-3 py-1.5 rounded-full text-xs font-extrabold transition shadow">
+            Simpan / Cetak PDF
+          </button>
+          <div class="flex items-center gap-2 bg-white/15 backdrop-blur px-3 py-1.5 rounded-full text-xs font-semibold border border-white/20">
+            <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span id="syncText">Live Monitoring Siap</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVIGASI TAB -->
+      <nav class="flex gap-2 mt-4 overflow-x-auto pb-1">
+        <button onclick="switchTab('materi')" id="btn-materi" class="tab-active px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition whitespace-nowrap">1. E-Modul & Video QR</button>
+        <button onclick="switchTab('game')" id="btn-game" class="tab-inactive px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition whitespace-nowrap">2. Mini-Game S.A.R.I.N.G</button>
+        <button onclick="switchTab('lkpd')" id="btn-lkpd" class="tab-inactive px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition whitespace-nowrap">3. Live E-LKPD HOTS</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 mt-6">
+
+    <!-- ==================== TAB 1: MATERI & VIDEO QR ==================== -->
+    <div id="tab-materi" class="space-y-6">
+      
+      <!-- Tujuan Pembelajaran -->
+      <section class="bg-white rounded-2xl shadow-md border border-blue-100 p-6">
+        <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Kurikulum Merdeka • Fase D (Kelas VII–IX)</span>
+        <h2 class="text-xl font-extrabold text-blue-950 mt-1 mb-3">Tujuan Pembelajaran</h2>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-700">
+          <li class="p-3 rounded-xl bg-blue-50 border border-blue-100">Memahami konsep warga negara digital (<em>digital citizen</em>) dan etika kewarganegaraan digital dalam kehidupan sehari-hari.</li>
+          <li class="p-3 rounded-xl bg-blue-50 border border-blue-100">Mengimplementasikan nilai-nilai Pancasila (Sila ke-1 hingga Sila ke-5) sebagai pedoman berperilaku di ruang digital.</li>
+          <li class="p-3 rounded-xl bg-blue-50 border border-blue-100">Menganalisis hak, kewajiban, serta batasan hukum kebebasan berpendapat sesuai UUD NRI 1945 & UU ITE.</li>
+          <li class="p-3 rounded-xl bg-blue-50 border border-blue-100">Menerapkan sikap kritis menyaring informasi (anti-hoaks), menjaga privasi, dan mencegah <em>cyberbullying</em>.</li>
+        </ul>
+      </section>
+
+      <!-- Video Pembelajaran & QR Code -->
+      <section class="bg-white rounded-2xl shadow-md border border-blue-100 p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+          <div class="lg:col-span-2 space-y-3">
+            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Media Pembelajaran Interaktif</span>
+            <h2 class="text-xl font-extrabold text-blue-950">Video Pembelajaran Etika Digital</h2>
+            <div class="aspect-video rounded-xl overflow-hidden bg-slate-900 border border-blue-200">
+              <iframe id="ytFrame" class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video Pembelajaran" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2 pt-1 no-print">
+              <input type="text" id="inputYtUrl" placeholder="Tempel link YouTube pembelajaran Anda di sini..." class="flex-1 px-3 py-2 text-xs rounded-lg border border-blue-200 outline-none focus:ring-2 focus:ring-blue-500">
+              <button onclick="updateVideoAndQR()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">Update Video & Barcode</button>
+            </div>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5 flex flex-col items-center text-center">
+            <h3 class="font-bold text-blue-950 text-sm mb-1">Barcode / QR Code Video</h3>
+            <p class="text-xs text-slate-600 mb-3">Pindai menggunakan kamera HP untuk membuka video pembelajaran</p>
+            <div id="qrcode" class="bg-white p-3 rounded-xl shadow-sm border border-blue-100"></div>
+            <button onclick="downloadQR()" class="mt-3 text-xs font-bold text-blue-700 hover:underline no-print">Unduh Gambar Barcode (PNG)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Konsep Dasar & Pancasila Digital -->
+      <section class="bg-white rounded-2xl shadow-md border border-blue-100 p-6 space-y-5">
+        <h2 class="text-xl font-extrabold text-blue-950 border-b border-blue-100 pb-3">Implementasi Nilai Pancasila di Ruang Digital</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-100">
+            <span class="font-extrabold text-blue-800 block mb-1">Sila ke-1: Ketuhanan Yang Maha Esa</span>
+            <p class="text-slate-600 text-xs leading-relaxed">Tidak mengunggah konten penghinaan agama (anti-SARA), menghormati perbedaan hari raya, dan menyebarkan pesan damai.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-100">
+            <span class="font-extrabold text-blue-800 block mb-1">Sila ke-2: Kemanusiaan yang Adil & Beradab</span>
+            <p class="text-slate-600 text-xs leading-relaxed">Anti-<em>cyberbullying</em> & <em>body shaming</em>, bertutur santun di komentar, serta tidak menyebarkan foto/data pribadi tanpa izin.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-100">
+            <span class="font-extrabold text-blue-800 block mb-1">Sila ke-3: Persatuan Indonesia</span>
+            <p class="text-slate-600 text-xs leading-relaxed">Menolak penyebaran hoaks dan ujaran kebencian yang memecah belah persatuan bangsa serta mempromosikan budaya Indonesia.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-100">
+            <span class="font-extrabold text-blue-800 block mb-1">Sila ke-4: Kerakyatan</span>
+            <p class="text-slate-600 text-xs leading-relaxed">Menyampaikan kritik secara konstruktif berbasis fakta dan menghargai perbedaan pandangan di ruang diskusi publik.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-100">
+            <span class="font-extrabold text-blue-800 block mb-1">Sila ke-5: Keadilan Sosial</span>
+            <p class="text-slate-600 text-xs leading-relaxed">Menghargai hak kekayaan intelektual (tidak membajak/plagiat) dan mencantumkan sumber saat mengutip karya orang lain.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-blue-800 text-white">
+            <span class="font-extrabold block mb-1">Prinsip Praktis S.A.R.I.N.G</span>
+            <p class="text-blue-100 text-xs leading-relaxed"><strong>S</strong>umber jelas • <strong>A</strong>kurat & faktual • <strong>R</strong>amah & santun • <strong>I</strong>zin & privasi • <strong>N</strong>iat baik • <strong>G</strong>una jangka panjang.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hak, Kewajiban & Pelanggaran Siber -->
+      <section class="bg-white rounded-2xl shadow-md border border-blue-100 p-6 space-y-4">
+        <h2 class="text-xl font-extrabold text-blue-950 border-b border-blue-100 pb-3">Landasan Konstitusional & Pelanggaran Siber</h2>
+        <div class="bg-sky-50 border-l-4 border-sky-600 p-4 rounded-r-xl text-xs md:text-sm text-slate-700 leading-relaxed">
+          <strong>UUD NRI Tahun 1945 Pasal 28E ayat (3) & Pasal 28F</strong> menjamin kebebasan berpendapat dan memperoleh informasi. Namun, <strong>Pasal 28J ayat (2)</strong> menegaskan bahwa setiap orang wajib tunduk pada pembatasan undang-undang (UU ITE & UU PDP) demi menghormati hak orang lain.
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl border border-blue-200 bg-white">
+            <h3 class="font-extrabold text-blue-900 text-sm mb-2">Hak & Kewajiban Warga Digital</h3>
+            <ul class="list-disc pl-4 space-y-1 text-slate-600">
+              <li><strong>Hak:</strong> Akses internet aman, berekspresi santun, perlindungan data pribadi, dan hak cipta karya.</li>
+              <li><strong>Kewajiban:</strong> Mematuhi UU ITE, memverifikasi kebenaran berita, menghormati privasi, dan menjaga jejak digital.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40">
+            <h3 class="font-extrabold text-rose-900 text-sm mb-2">5 Pelanggaran yang Harus Dihindari</h3>
+            <ul class="list-disc pl-4 space-y-1 text-slate-600">
+              <li><strong>Cyberbullying:</strong> Mengejek/mengancam di media sosial.</li>
+              <li><strong>Hoaks & Hate Speech:</strong> Berita bohong & ujaran kebencian SARA.</li>
+              <li><strong>Doxing & Plagiarisme:</strong> Menyebar data pribadi tanpa izin & mencuri karya.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: MINI-GAME INTERAKTIF ==================== -->
+    <div id="tab-game" class="hidden">
+      <section class="bg-white rounded-2xl shadow-md border border-blue-100 p-6 max-w-2xl mx-auto text-center space-y-5">
+        <span class="text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Simulasi Interaktif Siswa</span>
+        <h2 class="text-2xl font-extrabold text-blue-950">Detektif Etika Digital (S.A.R.I.N.G)</h2>
+        <p class="text-sm text-slate-600">Pilih tindakan paling bijak pada setiap situasi media sosial berikut!</p>
+
+        <div id="gameBox" class="bg-blue-50 border border-blue-200 rounded-2xl p-6 text-left space-y-4">
+          <div class="flex justify-between text-xs font-bold text-blue-800">
+            <span id="gameStep">Kasus 1 / 4</span>
+            <span id="gameScore">Skor: 0</span>
+          </div>
+          <p id="gameQuestion" class="font-bold text-slate-800 text-base"></p>
+          <div id="gameOptions" class="space-y-2.5"></div>
+          <div id="gameFeedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+          <button id="btnNextGame" onclick="nextGame()" class="hidden w-full bg-blue-600 text-white font-bold py-2.5 rounded-xl">Lanjut Kasus Berikutnya &rarr;</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 3: LIVE E-LKPD HOTS ==================== -->
+    <div id="tab-lkpd" class="hidden space-y-6">
+
+      <!-- PANEL LOGIN SISWA -->
+      <section id="loginPanel" class="bg-white rounded-2xl shadow-md border border-blue-100 p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg">1</div>
+          <div>
+            <h2 class="text-lg font-bold text-blue-950">Identitas Peserta Didik (Live Session)</h2>
+            <p class="text-xs text-slate-500">Begitu Anda klik tombol mulai, progres pengerjaan Anda langsung terpantau secara live di Spreadsheet guru.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap Siswa *</label>
+            <input type="text" id="inputNama" placeholder="Contoh: Siti Rahmawati" class="w-full px-4 py-2.5 rounded-xl border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Kelas *</label>
+            <select id="inputKelas" class="w-full px-4 py-2.5 rounded-xl border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+              <option value="">-- Pilih Kelas --</option>
+              <option value="VII-A">VII-A</option>
+              <option value="VII-B">VII-B</option>
+              <option value="VIII-A">VIII-A</option>
+              <option value="VIII-B">VIII-B</option>
+              <option value="IX-A">IX-A</option>
+              <option value="IX-B">IX-B</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="mulaiSesiLive()" id="btnMulai" class="mt-4 w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow transition no-print">
+          Mulai Mengerjakan E-LKPD &rarr;
+        </button>
+      </section>
+
+      <!-- AREA SOAL HOTS & PG -->
+      <div id="worksheetArea" class="hidden space-y-6">
+        <!-- Progress Bar -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 no-print">
+          <div class="flex justify-between text-xs font-bold text-blue-900 mb-1">
+            <span>Progres Pengerjaan Live</span>
+            <span id="progressLabel">0%</span>
+          </div>
+          <div class="w-full bg-blue-100 h-2.5 rounded-full overflow-hidden">
+            <div id="progressBar" class="bg-blue-600 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Studi Kasus HOTS -->
+        <section class="bg-white rounded-2xl shadow-md border border-blue-100 p-6 space-y-5">
+          <div class="border-b border-blue-100 pb-3">
+            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Bagian A • Analisis Berpikir Kritis (HOTS C4–C6)</span>
+            <h2 class="text-xl font-extrabold text-blue-950 mt-1">Studi Kasus: Komentar di Grup Media Sosial Sekolah</h2>
+          </div>
+
+          <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-xl text-sm leading-relaxed text-slate-700">
+            <strong>Wacana Kasus:</strong> Sebuah akun anonim mengunggah foto salah satu siswa SMP di media sosial dengan tulisan yang mengejek penampilan fisiknya (<em>body shaming</em>). Beberapa siswa ikut menertawakan di kolom komentar, sementara sebagian lainnya hanya diam. Tidak lama kemudian, ada siswa yang membagikan tangkapan layar (<em>screenshot</em>) unggahan tersebut ke grup WhatsApp kelas.
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-bold text-blue-950 mb-1">1. [Analisis - C4] Pelanggaran etika kewarganegaraan digital dan sila Pancasila ke berapa saja yang terjadi dalam kasus tersebut? Jelaskan alasanmu!</label>
+              <textarea id="hots1" rows="3" oninput="triggerLiveSync()" placeholder="Ketik jawaban analisismu di sini..." class="w-full p-3 rounded-xl border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-blue-950 mb-1">2. [Evaluasi - C5] Mengapa tindakan ikut membagikan tangkapan layar ejekan ke grup kelas juga termasuk perilaku yang tidak etis meskipun bukan pembuat postingan pertama?</label>
+              <textarea id="hots2" rows="3" oninput="triggerLiveSync()" placeholder="Ketik jawaban evaluasimu di sini..." class="w-full p-3 rounded-xl border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-blue-950 mb-1">3. [Kreasi/Solusi - C6] Sebagai pelajar Pancasila yang menerapkan prinsip S.A.R.I.N.G, rancangkan 2 langkah konkret yang harus kamu lakukan jika melihat kejadian tersebut!</label>
+              <textarea id="hots3" rows="3" oninput="triggerLiveSync()" placeholder="Ketik solusi konkretmu di sini..." class="w-full p-3 rounded-xl border border-blue-200 focus:ring-2 focus:ring-blue-500 outline-none text-sm"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pilihan Ganda -->
+        <section class="bg-white rounded-2xl shadow-md border border-blue-100 p-6 space-y-5">
+          <div class="border-b border-blue-100 pb-3">
+            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Bagian B • Uji Pemahaman Konsep</span>
+            <h2 class="text-xl font-extrabold text-blue-950 mt-1">Soal Pilihan Ganda</h2>
+          </div>
+          <div id="pgContainer" class="space-y-5"></div>
+        </section>
+
+        <!-- Tombol Selesai -->
+        <div class="bg-blue-900 text-white rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 shadow-lg no-print">
+          <div>
+            <h3 class="font-bold text-lg">Sudah Selesai Mengerjakan?</h3>
+            <p class="text-xs text-blue-200">Klik tombol di samping untuk mengunci status menjadi "Selesai" di Spreadsheet guru, atau cetak PDF sebagai arsip.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 w-full md:w-auto">
+            <button onclick="window.print()" class="flex-1 md:flex-none bg-white/15 hover:bg-white/25 text-white font-bold px-5 py-3.5 rounded-xl border border-white/30 transition">
+              Unduh PDF Jawaban
+            </button>
+            <button onclick="selesaikanTugas()" class="flex-1 md:flex-none bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-8 py-3.5 rounded-xl shadow-md transition">
+              Kirim & Selesaikan E-LKPD
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // URL WEB APP GOOGLE SPREADSHEET ANDA (SUDAH TERTANAM OTOMATIS)
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwWZVE8MJquiMtOTOXMt2uSsPBmNDmK_L-yYtLhBOs6uU7NFAT-1JjU3P4XZVxFEUaCPA/exec";
+
+    // --- NAVIGASI TAB ---
+    function switchTab(tabName) {
+      ['materi', 'game', 'lkpd'].forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        document.getElementById('btn-' + t).className = "tab-inactive px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition whitespace-nowrap";
+      });
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      document.getElementById('btn-' + tabName).className = "tab-active px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition whitespace-nowrap";
+    }
+
+    // --- QR CODE & VIDEO ---
+    let qrInstance = new QRCode(document.getElementById("qrcode"), {
+      text: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      width: 150,
+      height: 150,
+      colorDark: "#1e3a8a",
+      colorLight: "#ffffff"
+    });
+
+    function updateVideoAndQR() {
+      const url = document.getElementById('inputYtUrl').value.trim();
+      if (!url) return alert("Masukkan link YouTube terlebih dahulu!");
+      
+      const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+      const match = url.match(regExp);
+      if (match && match[2].length === 11) {
+        document.getElementById('ytFrame').src = "https://www.youtube.com/embed/" + match[2];
+      }
+      qrInstance.clear();
+      qrInstance.makeCode(url);
+      alert("Video pembelajaran dan Barcode QR berhasil diperbarui!");
+    }
+
+    function downloadQR() {
+      const img = document.querySelector('#qrcode img');
+      if (!img) return;
+      const a = document.createElement('a');
+      a.href = img.src;
+      a.download = 'Barcode-Video-Pancasila.png';
+      a.click();
+    }
+
+    // --- MINI-GAME S.A.R.I.N.G ---
+    const gameData = [
+      {
+        q: "Kamu menerima pesan berantai di WhatsApp tentang pembagian kuota gratis dari pemerintah dengan tautan mencurigakan. Apa tindakanmu?",
+        opts: [
+          { t: "Langsung meneruskan ke grup kelas agar teman-teman kebagian", ok: false, msg: "Kurang tepat! Meneruskan tautan tanpa verifikasi melanggar prinsip S (Sumber Jelas) dan berisiko phishing." },
+          { t: "Memeriksa kebenarannya di situs resmi Kominfo dan tidak menyebarkannya", ok: true, msg: "Tepat sekali! Kamu menerapkan prinsip S.A.R.I.N.G dan Sila ke-3." }
+        ]
+      },
+      {
+        q: "Temanmu mengunggah foto selfie yang lucu tanpa sengaja, lalu teman lain menjadikannya stiker WhatsApp untuk bahan ejekan. Sikapmu?",
+        opts: [
+          { t: "Ikut memakai stiker tersebut karena hanya bercanda", ok: false, msg: "Tidak etis! Itu termasuk cyberbullying dan melanggar Sila ke-2." },
+          { t: "Menegur dengan sopan agar stiker dihapus demi menghargai privasi teman", ok: true, msg: "Hebat! Menghormati martabat sesama adalah wujud Sila ke-2." }
+        ]
+      },
+      {
+        q: "Saat membuat tugas presentasi, kamu menemukan artikel bagus di blog internet. Bagaimana cara menggunakannya?",
+        opts: [
+          { t: "Menyalin seluruh teks tanpa mencantumkan nama penulisnya", ok: false, msg: "Itu plagiarisme dan melanggar hak cipta (Sila ke-5)." },
+          { t: "Merangkum dengan bahasamu sendiri dan mencantumkan sumber referensi", ok: true, msg: "Benar! Menghargai karya orang lain sesuai Sila ke-5." }
+        ]
+      },
+      {
+        q: "Ada postingan berita politik yang membuatmu marah di kolom komentar media sosial. Apa yang sebaiknya dilakukan?",
+        opts: [
+          { t: "Menulis komentar kasar memakai akun anonim agar tidak ketahuan", ok: false, msg: "Jejak digital tetap bisa dilacak dan melanggar UU ITE serta Pasal 28J ayat (2)." },
+          { t: "Menahan diri atau menyampaikan pendapat secara santun berbasis fakta", ok: true, msg: "Luar biasa! Kebebasan berpendapat dibatasi oleh norma kesusilaan dan hukum." }
+        ]
+      }
+    ];
+    let gIdx = 0, gScore = 0;
+
+    function loadGame() {
+      const item = gameData[gIdx];
+      document.getElementById('gameStep').innerText = `Kasus ${gIdx + 1} / ${gameData.length}`;
+      document.getElementById('gameScore').innerText = `Skor: ${gScore}`;
+      document.getElementById('gameQuestion').innerText = item.q;
+      document.getElementById('gameFeedback').classList.add('hidden');
+      document.getElementById('btnNextGame').classList.add('hidden');
+
+      const optBox = document.getElementById('gameOptions');
+      optBox.innerHTML = "";
+      item.opts.forEach(o => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-3.5 rounded-xl bg-white border border-blue-200 hover:bg-blue-100 text-sm font-semibold transition";
+        btn.innerText = o.t;
+        btn.onclick = () => {
+          const fb = document.getElementById('gameFeedback');
+          fb.classList.remove('hidden');
+          if (o.ok) {
+            gScore += 25;
+            fb.className = "p-3 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800";
+          } else {
+            fb.className = "p-3 rounded-xl text-xs font-semibold bg-rose-100 text-rose-800";
+          }
+          fb.innerText = o.msg;
+          document.getElementById('gameScore').innerText = `Skor: ${gScore}`;
+          Array.from(optBox.children).forEach(b => b.disabled = true);
+          document.getElementById('btnNextGame').classList.remove('hidden');
+        };
+        optBox.appendChild(btn);
+      });
+    }
+
+    function nextGame() {
+      gIdx++;
+      if (gIdx < gameData.length) {
+        loadGame();
+      } else {
+        document.getElementById('gameBox').innerHTML = `
+          <div class="text-center py-6 space-y-3">
+            <h3 class="text-xl font-extrabold text-blue-950">Misi Selesai!</h3>
+            <p class="text-3xl font-black text-blue-600">Skor Akhir: ${gScore} / 100</p>
+            <p class="text-xs text-slate-600">Sekarang silakan lanjut ke Tab 3 untuk mengerjakan Live E-LKPD HOTS!</p>
+            <button onclick="switchTab('lkpd')" class="bg-blue-600 text-white font-bold px-6 py-2.5 rounded-xl text-sm">Buka Live E-LKPD HOTS &rarr;</button>
+          </div>`;
+      }
+    }
+    loadGame();
+
+    // --- LIVE E-LKPD HOTS & SINKRONISASI SPREADSHEET ---
+    const soalPG = [
+      {
+        q: "1. Sikap tidak menyebarkan pesan berantai yang belum diketahui kebenarannya di grup WhatsApp merupakan wujud penerapan nilai Pancasila khususnya sila ke-...",
+        opts: ["A. Pertama", "B. Kedua", "C. Ketiga", "D. Kelima"],
+        ans: "C"
+      },
+      {
+        q: "2. Tindakan menyebarkan nomor telepon dan alamat rumah seseorang ke media sosial tanpa izin pemiliknya dengan tujuan mempermalukan disebut...",
+        opts: ["A. Phishing", "B. Doxing", "C. Hacking", "D. Spamming"],
+        ans: "B"
+      },
+      {
+        q: "3. Menurut Pasal 28J ayat (2) UUD NRI Tahun 1945, dalam menjalankan hak dan kebebasan berpendapat di ruang digital, setiap warga negara wajib...",
+        opts: [
+          "A. Menggunakan akun anonim agar aman",
+          "B. Tunduk pada pembatasan undang-undang demi menghormati hak orang lain",
+          "C. Mengutamakan kebebasan pribadi di atas kepentingan umum",
+          "D. Menghindari semua bentuk diskusi publik"
+        ],
+        ans: "B"
+      },
+      {
+        q: "4. Bentuk penerapan Sila ke-5 Pancasila saat membuat tugas video atau presentasi dari sumber internet adalah...",
+        opts: [
+          "A. Mengakui karya orang lain sebagai hasil karya sendiri",
+          "B. Menghapus tanda air (watermark) pembuat asli",
+          "C. Mencantumkan sumber referensi dan menghargai hak cipta",
+          "D. Mengunduh aplikasi berbayar secara ilegal"
+        ],
+        ans: "C"
+      },
+      {
+        q: "5. Mengapa jejak digital (digital footprint) perlu dijaga dengan baik sejak usia SMP?",
+        opts: [
+          "A. Karena data di internet otomatis terhapus setiap tahun",
+          "B. Karena rekam jejak digital bersifat permanen dan dapat memengaruhi reputasi masa depan",
+          "C. Karena hanya pihak sekolah yang dapat melihat unggahan kita",
+          "D. Karena jejak digital tidak berkaitan dengan hukum"
+        ],
+        ans: "B"
+      }
+    ];
+
+    const pgContainer = document.getElementById('pgContainer');
+    soalPG.forEach((item, idx) => {
+      let html = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+        <p class="font-semibold text-sm text-slate-800 mb-3">${item.q}</p>
+        <div class="space-y-2">`;
+      item.opts.forEach(opt => {
+        const letter = opt.charAt(0);
+        html += `<label class="flex items-center gap-2.5 text-sm p-2 rounded-lg hover:bg-blue-50 cursor-pointer border border-transparent has-[:checked]:border-blue-400 has-[:checked]:bg-blue-50">
+          <input type="radio" name="pg_${idx}" value="${letter}" onchange="triggerLiveSync()" class="accent-blue-600 w-4 h-4">
+          <span>${opt}</span>
+        </label>`;
+      });
+      html += `</div></div>`;
+      pgContainer.innerHTML += html;
+    });
+
+    let sessionId = "", isFinished = false, syncTimer = null;
+
+    function mulaiSesiLive() {
+      const nama = document.getElementById('inputNama').value.trim();
+      const kelas = document.getElementById('inputKelas').value;
+      if (!nama || !kelas) return alert("Mohon isi Nama Lengkap dan pilih Kelas terlebih dahulu!");
+
+      sessionId = kelas + "-" + nama.toLowerCase().replace(/\s+/g, '') + "-" + Math.floor(100 + Math.random() * 900);
+      document.getElementById('inputNama').disabled = true;
+      document.getElementById('inputKelas').disabled = true;
+      document.getElementById('btnMulai').classList.add('hidden');
+      document.getElementById('worksheetArea').classList.remove('hidden');
+
+      kirimKeSpreadsheet("Sedang Mengerjakan");
+    }
+
+    function triggerLiveSync() {
+      if (isFinished) return;
+      hitungProgres();
+      setSyncUI("Menyimpan live...", "bg-amber-400 pulse-dot");
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        kirimKeSpreadsheet("Sedang Mengerjakan");
+      }, 1500);
+    }
+
+    function hitungProgres() {
+      let terisi = 0;
+      if (document.getElementById('hots1').value.trim().length > 5) terisi++;
+      if (document.getElementById('hots2').value.trim().length > 5) terisi++;
+      if (document.getElementById('hots3').value.trim().length > 5) terisi++;
+
+      let benar = 0, rekapPG = [];
+      soalPG.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="pg_${idx}"]:checked`);
+        if (selected) {
+          terisi++;
+          rekapPG.push(`${idx + 1}:${selected.value}`);
+          if (selected.value === item.ans) benar++;
+        } else {
+          rekapPG.push(`${idx + 1}:-`);
+        }
+      });
+
+      const persen = Math.round((terisi / 8) * 100);
+      document.getElementById('progressBar').style.width = persen + "%";
+      document.getElementById('progressLabel').innerText = persen + "%";
+
+      return { progress: persen, skorPG: benar * 20, jawabanPG: rekapPG.join(", ") };
+    }
+
+    function kirimKeSpreadsheet(statusTeks) {
+      const stats = hitungProgres();
+      const payload = {
+        sessionId: sessionId,
+        nama: document.getElementById('inputNama').value.trim(),
+        kelas: document.getElementById('inputKelas').value,
+        status: statusTeks,
+        progress: stats.progress,
+        skorPG: stats.skorPG,
+        jawabanPG: stats.jawabanPG,
+        hots1: document.getElementById('hots1').value.trim() || "-",
+        hots2: document.getElementById('hots2').value.trim() || "-",
+        hots3: document.getElementById('hots3').value.trim() || "-"
+      };
+
+      fetch(WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        setSyncUI("Live Terkirim (" + jam + ")", "bg-emerald-400 pulse-dot");
+      })
+      .catch(() => {
+        setSyncUI("Gangguan jaringan", "bg-rose-500");
+      });
+    }
+
+    function selesaikanTugas() {
+      const stats = hitungProgres();
+      if (stats.progress < 100 && !confirm(`Progres Anda baru ${stats.progress}%. Yakin ingin mengirim sekarang?`)) return;
+
+      isFinished = true;
+      kirimKeSpreadsheet("Selesai (Terkirim)");
+      document.querySelectorAll('textarea, input[type="radio"]').forEach(el => el.disabled = true);
+      alert(`Terima kasih! Jawaban Anda berhasil dikirim ke guru.\nSkor Pilihan Ganda: ${stats.skorPG}/100.\nAnda juga dapat menekan tombol Unduh PDF Jawaban untuk menyimpan salinan.`);
+    }
+
+    function setSyncUI(text, dotClass) {
+      document.getElementById('syncText').innerText = text;
+      document.getElementById('statusDot').className = "w-2.5 h-2.5 rounded-full " + dotClass;
+    }
+  </script>
+</body>
+</html>
